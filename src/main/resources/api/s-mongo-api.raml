@@ -1,0 +1,33 @@
+#%RAML 1.0
+title: s-mongo-api
+
+
+traits:
+  secured: !include traits/trait.raml
+
+
+/products:
+  get:
+    is: [secured]
+    description: Retrieve all products
+    responses:
+      200:
+        body:
+          application/json:
+            examples: !include examples/productsExamples.raml
+
+           
+
+  /{productId}:
+    get:
+      is: [secured]
+      description: Retrieve products product by uri parameter
+      responses:
+        200:
+          body:
+            application/json:
+              examples: !include examples/productExample.raml
+
+
+            
+        
