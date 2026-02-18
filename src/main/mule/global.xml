@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway"
+	xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties"
+	xmlns:mongo="http://www.mulesoft.org/schema/mule/mongo" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd 
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/mongo http://www.mulesoft.org/schema/mule/mongo/current/mule-mongo.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd
+http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd">
+	
+	<http:listener-config name="s-mongo-api-httpListenerConfig">
+        <http:listener-connection host="${http.host}" port="${http.port}" />
+    </http:listener-config>
+    <apikit:config name="s-mongo-api-config" api="s-mongo-api.raml" outboundHeadersMapName="outboundHeaders" httpStatusVarName="httpStatus" />
+	<mongo:config name="MongoDB_Config" doc:name="MongoDB Config" doc:id="53198634-f1f1-4254-afb1-17fd0dced688" >
+		<mongo:connection-string-connection connectionString="mongodb+srv://${secure::mongodb.userName}:${secure::mongodb.password}@cluster0.uayvkbj.mongodb.net/${mongodb.dbName}?appName=${mongodb.cluster}" />
+	</mongo:config>
+	<configuration-properties doc:name="Configuration properties" doc:id="78f803b1-3abd-49db-a337-889d634cfc4e" file="properties\config.${env}.yaml" />
+	<global-property doc:name="Global Property" doc:id="0e4068fc-9700-495f-ae7c-e0218ca087da" name="env" value="local" />
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="2adbf6e2-373f-4b6e-859d-2d98883f2ab4" file="properties\secure.config.${env}.yaml" key="${secure.key}" >
+		<secure-properties:encrypt algorithm="Blowfish" />
+	</secure-properties:config>
+	<api-gateway:autodiscovery apiId="20747890" ignoreBasePath="true" doc:name="API Autodiscovery" doc:id="fcd56189-23e9-45ae-aaef-4b19251c74f6" flowRef="s-mongo-api-main" />
+	
+</mule>
